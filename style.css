@@ -1,0 +1,1152 @@
+/* ==========================================================================
+   VARIÁVEIS GLOBAIS E CONFIGURAÇÕES DE TEMA
+   ========================================================================== */
+
+/* 
+  Define as variáveis CSS para o tema claro (padrão).
+  Estas variáveis controlam todas as cores e efeitos visuais do sistema.
+  Usar variáveis facilita a manutenção e a criação de temas alternativos.
+*/
+:root {
+  /* Cores primárias - usadas para elementos principais e branding */
+  --primary: #7E57C2;
+  --primary-light: #B39DDB;
+  --primary-dark: #5E35B1;
+  
+  /* Cores secundárias - usadas para realces e elementos complementares */
+  --secondary: #26A69A;
+  --secondary-light: #80CBC4;
+  
+  /* Cores de texto - garantem contraste e legibilidade */
+  --text-primary: #2C3E50;
+  --text-secondary: #546E7A;
+  
+  /* Cores de fundo - definem a base visual da aplicação */
+  --background: #F5F7FA;
+  --surface: #FFFFFF;
+  
+  /* Cores semânticas - indicam estados específicos (erro, alerta, sucesso) */
+  --error: #EF5350;
+  --warning: #FF9800;
+  --success: #66BB6A;
+  
+  /* Efeitos de cartão glassmorphism - criam a estética de vidro fosco */
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(255, 255, 255, 0.5);
+  
+  /* Efeitos visuais - sombras, desfoque e transições */
+  --shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+  --blur: blur(12px);
+  --transition: all 0.3s ease;
+}
+
+/* 
+  Tema escuro - sobrescreve as variáveis do tema claro quando ativado.
+  O seletor [data-theme="dark"] é controlado via JavaScript.
+*/
+[data-theme="dark"] {
+  --primary: #9575CD;
+  --primary-light: #B39DDB;
+  --primary-dark: #673AB7;
+  --secondary: #26C6DA;
+  --secondary-light: #80DEEA;
+  --text-primary: #E0E0E0;
+  --text-secondary: #B0BEC5;
+  --background: #121212;
+  --surface: #1E1E1E;
+  --card-bg: rgba(30, 30, 30, 0.7);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   ESTILOS BASE E RESET
+   ========================================================================== */
+
+/* 
+  Reset básico para garantir consistência entre navegadores.
+  Remove margens e preenchimentos padrão, define box-sizing como border-box
+  para facilitar cálculos de dimensões, e aplica a fonte principal.
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: var(--transition);
+}
+
+/* 
+  Estilos base do corpo da página.
+  Define cores de fundo, gradientes sutis e layout flexível para 
+  garantir que o footer sempre fique na parte inferior.
+*/
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* Gradientes sutis para adicionar profundidade visual */
+  background-image: 
+    radial-gradient(at 47% 33%, rgba(150, 123, 220, 0.1) 0, transparent 59%), 
+    radial-gradient(at 82% 65%, rgba(38, 166, 154, 0.1) 0, transparent 55%);
+}
+
+/* ==========================================================================
+   COMPONENTES DE LAYOUT PRINCIPAIS
+   ========================================================================== */
+
+/* HEADER - Cabeçalho com efeito de vidro e elementos de controle */
+header {
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: var(--blur);
+  color: var(--text-primary);
+  padding: 1rem 0;
+  box-shadow: var(--shadow);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* LOGO - Marca do sistema com gradiente de cor */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo i {
+  font-size: 24px;
+  color: var(--primary);
+}
+
+.logo h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  /* Efeito de texto com gradiente */
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* BOTÃO DE ALTERNÂNCIA DE TEMA */
+.theme-toggle {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-primary);
+  backdrop-filter: var(--blur);
+}
+
+.theme-toggle:hover {
+  transform: rotate(30deg);
+  background: var(--primary-light);
+  color: white;
+}
+
+/* MENU DO USUÁRIO E AVATAR */
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+
+/* EFEITO DE CARTA DE VIDRO (GLASSMORPHISM) - Reutilizável */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: var(--blur);
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* CONTAINER PRINCIPAL - Controla a largura máxima e centralização */
+.container {
+  max-width: 1280px;
+  width: min(90%, 1280px);
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ==========================================================================
+   FORMULÁRIOS DE AUTENTICAÇÃO
+   ========================================================================== */
+
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.auth-form {
+  padding: 30px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+
+/* GRUPOS DE FORMULÁRIO - Estilização consistente para inputs */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  backdrop-filter: var(--blur);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(126, 87, 194, 0.2);
+}
+
+/* BOTÕES - Estilo principal com gradiente e efeitos hover */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.form-footer {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.form-footer a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.form-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   DASHBOARD E COMPONENTES INTERNOS
+   ========================================================================== */
+
+.dashboard {
+  display: none;
+  margin-top: 20px;
+}
+
+/* CABEÇALHO DO DASHBOARD - Mensagem de boas-vindas e data */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.welcome-message h2 {
+  color: var(--text-primary);
+  margin-bottom: 5px;
+}
+
+.welcome-message p {
+  color: var(--text-secondary);
+}
+
+.date-display p {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* CARDS DE ESTATÍSTICAS - Grid responsivo com indicadores visuais */
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+/* ÍCONES DOS CARDS DE ESTATÍSTICA - Cores semânticas */
+.stat-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.stat-icon.warning {
+  background-color: rgba(255, 152, 0, 0.2);
+  color: var(--warning);
+}
+
+.stat-icon.danger {
+  background-color: rgba(239, 83, 80, 0.2);
+  color: var(--error);
+}
+
+.stat-icon.success {
+  background-color: rgba(102, 187, 106, 0.2);
+  color: var(--success);
+}
+
+.stat-icon.neutral {
+  background-color: rgba(100, 100, 100, 0.2);
+  color: #646464;
+}
+
+.stat-info h3 {
+  font-size: 24px;
+  margin-bottom: 5px;
+  color: var(--text-primary);
+}
+
+.stat-info p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* CONTEÚDO PRINCIPAL - Grid de layout */
+.main-content {
+  display: grid;
+  gap: 20px;
+}
+
+/* SEÇÕES DE ITENS E ALERTAS */
+.items-section, .alerts-section {
+  padding: 20px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-header h3 {
+  color: var(--text-primary);
+}
+
+/* GRUPO DE AÇÕES DA SEÇÃO - Botões e controles */
+.section-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* BOTÕES DE AÇÃO */
+.add-item-btn {
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.add-item-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.back-btn {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 8px 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  backdrop-filter: var(--blur);
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  background: var(--primary-light);
+  color: white;
+}
+
+/* LISTA DE ITENS - Scroll com altura máxima */
+.items-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* ITENS INDIVIDUAIS - Cartões com informações e ações */
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--card-border);
+}
+
+.item:hover {
+  transform: translateX(5px);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.item:last-child {
+  margin-bottom: 0;
+}
+
+/* ESTADOS DOS ITENS - Indicadores visuais de status */
+.item.expired {
+  border-left: 4px solid var(--error);
+}
+
+.item.warning {
+  border-left: 4px solid var(--warning);
+}
+
+.item.ok {
+  border-left: 4px solid var(--success);
+}
+
+.item-info h4 {
+  margin-bottom: 5px;
+  color: var(--text-primary);
+}
+
+.item-meta {
+  display: flex;
+  gap: 15px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* SUGESTÕES DE ITENS - Textos coloridos por estado */
+.suggestion-warning {
+  color: var(--warning);
+  font-style: italic;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.suggestion-success {
+  color: var(--success);
+  font-style: italic;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.suggestion-danger {
+  color: var(--error);
+  font-style: italic;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* AÇÕES DOS ITENS - Botões de editar e excluir */
+.item-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.item-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.item-actions button.edit:hover {
+  color: var(--primary);
+}
+
+.item-actions button.delete:hover {
+  color: var(--error);
+}
+
+/* ALERTAS - Notificações visuais com cores semânticas */
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  background-color: rgba(255, 152, 0, 0.1);
+  border-left: 4px solid var(--warning);
+  backdrop-filter: var(--blur);
+}
+
+.alert.danger {
+  background-color: rgba(239, 83, 80, 0.1);
+  border-left-color: var(--error);
+}
+
+.alert-icon {
+  font-size: 20px;
+  color: var(--warning);
+}
+
+.alert.danger .alert-icon {
+  color: var(--error);
+}
+
+.alert-content h4 {
+  margin-bottom: 5px;
+  color: var(--text-primary);
+}
+
+.alert-content p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   MODAIS (JANELAS FLUTUANTES)
+   ========================================================================== */
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: var(--blur);
+}
+
+.modal-content {
+  border-radius: 16px;
+  width: 100%;
+  max-width: 500px;
+  padding: 30px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-header h3 {
+  color: var(--text-primary);
+}
+
+.close-modal {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.close-modal:hover {
+  color: var(--error);
+}
+
+/* MODAL DE ALERTAS - Específico para notificações do sistema */
+.alerts-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px);
+}
+
+.alerts-modal-content {
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.alerts-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.alerts-modal-header h3 {
+  color: var(--text-primary);
+}
+
+.close-alerts-modal {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.close-alerts-modal:hover {
+  color: var(--error);
+}
+
+/* ITENS DO MODAL DE ALERTAS - Estilos específicos */
+.alert-modal-item {
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--card-border);
+}
+
+.alert-modal-item.danger {
+  background-color: rgba(239, 83, 80, 0.1);
+  border-left: 4px solid var(--error);
+}
+
+.alert-modal-item.warning {
+  background-color: rgba(255, 152, 0, 0.1);
+  border-left: 4px solid var(--warning);
+}
+
+.alert-modal-item.info {
+  background-color: rgba(38, 166, 154, 0.1);
+  border-left: 4px solid var(--secondary);
+}
+
+.alert-modal-content h4 {
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-modal-content p {
+  margin-bottom: 10px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.alert-solution {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 10px;
+  border-radius: 6px;
+  margin: 10px 0;
+  border-left: 3px solid var(--primary);
+}
+
+.alert-solution h5 {
+  color: var(--text-primary);
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.alert-solution p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+.alert-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.alert-action-btn {
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 15px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.alert-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================================================
+   BOTÃO FLUTUANTE DE ALERTAS
+   ========================================================================== */
+
+.alert-floating-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  z-index: 999;
+}
+
+.alert-floating-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+}
+
+.alert-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: var(--error);
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   FOOTER (RODAPÉ)
+   ========================================================================== */
+
+footer {
+  background-color: rgba(18, 18, 18, 0.1);
+  color: var(--text-primary);
+  padding: 20px 0;
+  text-align: center;
+  margin-top: auto;
+  backdrop-filter: var(--blur);
+  border-top: 1px solid var(--card-border);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   ESTADOS ESPECIAIS E UTILITÁRIOS
+   ========================================================================== */
+
+.no-items {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.item-suggestion {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--warning);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   DESIGN RESPONSIVO - Adaptações para diferentes tamanhos de tela
+   ========================================================================== */
+
+/* TABLETS (até 768px) */
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+  }
+  
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .header-content {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .stats-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .alert-floating-btn {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+  
+  .alerts-modal-content {
+    width: 95%;
+    padding: 15px;
+  }
+}
+
+/* TABLETS GRANDES (até 1200px) - Ajuste para os cards de estatística */
+@media (max-width: 1200px) {
+  .stats-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* DISPOSITIVOS MÓVEIS (até 480px) */
+@media (max-width: 480px) {
+  .auth-form {
+    padding: 20px;
+  }
+  
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .add-item-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .item-actions {
+    align-self: flex-end;
+  }
+}
+
+/* Estilo para a contagem de unidades */
+.unit-count {
+    background: var(--primary-light);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 14px;
+    margin-left: 8px;
+}
+
+/* Botão para remover unidades */
+.item-actions button.remove-unit {
+    color: var(--warning);
+}
+
+.item-actions button.remove-unit:hover {
+    color: var(--error);
+    transform: scale(1.1);
+}
+
+/* Melhorar a visualização das informações do item */
+.item-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.item-info h4 {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+/* Modal de Confirmação */
+.modal-body {
+    padding: 20px;
+    text-align: center;
+}
+
+.confirm-icon {
+    font-size: 48px;
+    color: var(--warning);
+    margin-bottom: 15px;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding: 20px;
+    border-top: 1px solid var(--card-border);
+}
+
+.btn-cancel {
+    background: var(--card-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--card-border);
+}
+
+.btn-cancel:hover {
+    background: rgba(100, 100, 100, 0.2);
+    transform: translateY(-2px);
+}
+
+.btn-confirm {
+    background: linear-gradient(45deg, var(--warning), var(--error));
+}
+
+.btn-confirm:hover {
+    background: linear-gradient(45deg, var(--error), var(--warning));
+    transform: translateY(-2px);
+}
+
+/* Notificações */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    background: var(--card-bg);
+    backdrop-filter: var(--blur);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 10000;
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    max-width: 350px;
+}
+
+.notification.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.notification.success {
+    border-left: 4px solid var(--success);
+}
+
+.notification.error {
+    border-left: 4px solid var(--error);
+}
+
+.notification.info {
+    border-left: 4px solid var(--primary);
+}
+
+.notification-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.notification-content i {
+    font-size: 18px;
+}
+
+.notification.success i {
+    color: var(--success);
+}
+
+.notification.error i {
+    color: var(--error);
+}
+
+.notification.info i {
+    color: var(--primary);
+}
+
+.notification-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.notification-close:hover {
+    color: var(--error);
+}
+
+/* Responsividade para notificações */
+@media (max-width: 768px) {
+    .notification {
+        left: 20px;
+        right: 20px;
+        max-width: none;
+        transform: translateY(-100%);
+    }
+    
+    .notification.show {
+        transform: translateY(0);
+    }
+}
+
+/* Estilização do campo select */
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    backdrop-filter: var(--blur);
+    appearance: none; /* Remove a aparência padrão do navegador */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23546E7A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(126, 87, 194, 0.2);
+}
+
+/* Estilização das opções */
+option {
+    background: var(--card-bg);
+    color: var(--text-primary);
+    padding: 8px;
+}
+
+/* Para navegadores baseados em WebKit (Chrome, Safari) */
+select::-webkit-scrollbar {
+    width: 8px;
+}
+
+select::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+select::-webkit-scrollbar-thumb {
+    background: var(--primary-light);
+    border-radius: 4px;
+}
+
+select::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* Estilo para o tema escuro */
+[data-theme="dark"] select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23B0BEC5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Estilização para grupos de opções */
+optgroup {
+    font-weight: bold;
+    font-style: normal;
+    background: var(--primary-light);
+    color: white;
+}
+
+optgroup option {
+    padding-left: 20px;
+    font-weight: normal;
+    background: var(--card-bg);
+}

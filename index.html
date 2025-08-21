@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Configurações básicas do documento -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Título da página - Alterado para "Minha Despensa" -->
+    <title>Minha Despensa - Controle Inteligente de Despensa Doméstica</title>
+    
+    <!-- Importação do Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Link para o arquivo de estilos CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon personalizado com emoji de utensílio -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>🍽️</text></svg>">
+    
+    <!-- Cor de tema para navegadores mobile -->
+    <meta name="theme-color" content="#7E57C2">    
+</head>
+<body>
+    <!-- Cabeçalho da aplicação -->
+    <header>
+        <div class="header-content">
+            <!-- Logo e nome da aplicação - Alterado para "Minha Despensa" -->
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h1>Minha Despensa</h1>
+            </div>
+            
+            <!-- Controles do cabeçalho (tema e perfil) -->
+            <div class="header-controls">
+                <!-- Botão para alternar entre tema claro e escuro -->
+                <button id="themeToggle" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <!-- Área do perfil do usuário -->
+                <div class="user-menu" id="userMenu">
+                    <div class="user-avatar">JS</div>
+                    <span>João Silva</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo principal da aplicação -->
+    <div class="container">
+        <!-- Formulários de autenticação (login e cadastro) -->
+        <div class="auth-container" id="authContainer">
+            <!-- Formulário de Login -->
+            <div class="auth-form glass-card" id="loginForm">
+                <h2>Login</h2>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" placeholder="Seu e-mail">
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" placeholder="Sua senha">
+                </div>
+                <button class="btn" onclick="login()">Entrar</button>
+                <div class="form-footer">
+                    <p>Não tem uma conta? <a href="#" onclick="showRegisterForm()">Cadastre-se</a></p>
+                </div>
+            </div>
+
+            <!-- Formulário de Cadastro (inicialmente oculto) -->
+            <div class="auth-form glass-card" id="registerForm" style="display: none;">
+                <h2>Criar Conta</h2>
+                <div class="form-group">
+                    <label for="regName">Nome Completo</label>
+                    <input type="text" id="regName" placeholder="Seu nome completo">
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">E-mail</label>
+                    <input type="email" id="regEmail" placeholder="Seu e-mail">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Senha</label>
+                    <input type="password" id="regPassword" placeholder="Crie uma senha">
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirmar Senha</label>
+                    <input type="password" id="regConfirmPassword" placeholder="Confirme sua senha">
+                </div>
+                <button class="btn" onclick="register()">Criar Conta</button>
+                <div class="form-footer">
+                    <p>Já tem uma conta? <a href="#" onclick="showLoginForm()">Faça login</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard (área principal após login) -->
+        <div class="dashboard" id="dashboard">
+            <!-- Cabeçalho do Dashboard -->
+            <div class="dashboard-header">
+                <div class="welcome-message">
+                    <h2>Olá, João!</h2>
+                    <p>Bem-vindo de volta ao seu gerenciador de despensa</p>
+                </div>
+                <div class="date-display">
+                    <p id="currentDate">20 de Maio de 2023</p>
+                </div>
+            </div>
+
+            <!-- Cards de Estatísticas -->
+            <div class="stats-cards">
+                <!-- Card de itens vencidos -->
+                <div class="stat-card glass-card" onclick="showFilteredItems('expired')">
+                    <div class="stat-icon danger">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="statExpired">0</h3>
+                        <p>Itens vencidos</p>
+                    </div>
+                </div>
+                
+                <!-- Card de itens próximos do vencimento -->
+                <div class="stat-card glass-card" onclick="showFilteredItems('warning')">
+                    <div class="stat-icon warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="statWarning">0</h3>
+                        <p>Itens próximos do vencimento</p>
+                    </div>
+                </div>
+                
+                <!-- Card de itens com validade OK -->
+                <div class="stat-card glass-card" onclick="showFilteredItems('ok')">
+                    <div class="stat-icon success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="statOk">0</h3>
+                        <p>Itens com validade OK</p>
+                    </div>
+                </div>
+                
+                <!-- Card do total de itens -->
+                <div class="stat-card glass-card" onclick="showFilteredItems('all')">
+                    <div class="stat-icon neutral">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="statTotal">0</h3>
+                        <p>Total de itens</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conteúdo Principal (Lista de Itens) -->
+            <div class="main-content">
+                <div class="items-section glass-card">                    
+                    <div class="section-header">
+                        <h3>Itens na Despensa</h3>
+                        <div class="section-actions">
+                            <!-- Botão para adicionar novo item -->
+                            <button class="add-item-btn" onclick="openAddItemModal()">
+                                <i class="fas fa-plus"></i> Adicionar Item
+                            </button>
+                            
+                            <!-- Botão para voltar à visualização completa (inicialmente oculto) -->
+                            <button id="backToAllBtn" class="back-btn" style="display: none;" onclick="showAllItems()">
+                                <i class="fas fa-arrow-left"></i> Voltar para todos
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Container da lista de itens (será preenchido via JavaScript) -->
+                    <div class="items-list" id="itemsList">
+                        <!-- Itens serão carregados aqui dinamicamente -->
+                    </div>
+                </div>
+
+                <!-- Botão Flutuante de Alertas (aparece quando há alertas) -->
+                <div class="alert-floating-btn" id="alertFloatingBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="alert-count" id="alertCount">0</span>
+                </div>
+
+                <!-- Modal de Alertas -->
+                <div class="alerts-modal" id="alertsModal">
+                    <div class="alerts-modal-content glass-card">
+                        <div class="alerts-modal-header">
+                            <h3>Alertas da Despensa</h3>
+                            <button class="close-alerts-modal" onclick="closeAlertsModal()">&times;</button>
+                        </div>
+                        <div class="alerts-modal-body" id="alertsModalBody">
+                            <!-- Conteúdo dos alertas será inserido aqui dinamicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Adicionar/Editar Item -->
+    <div class="modal" id="addItemModal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>Adicionar Item à Despensa</h3>
+                <button class="close-modal" onclick="closeAddItemModal()">&times;</button>
+            </div>
+            
+            <!-- Campos do formulário de item -->
+            <div class="form-group">
+                <label for="itemName">Nome do Item</label>
+                <input type="text" id="itemName" placeholder="Ex: Arroz, Feijão, Leite">
+            </div>
+            <div class="form-group">
+                <label for="itemQuantity">Quantidade por unidade</label>
+                <input type="number" id="itemQuantity" placeholder="Ex: 500ml, 1kg" min="1">
+            </div>
+            <div class="form-group">
+                <label for="itemUnit">Unidade de medida</label>
+                <input type="text" id="itemUnit" placeholder="Ex: g, ml, unidades, kg">
+            </div>
+            <div class="form-group">
+                <label for="itemUnits">Quantidade de unidades</label>
+                <input type="number" id="itemUnits" placeholder="Ex: 5" min="1" value="1">
+            </div>
+            <div class="form-group">
+                <label for="itemExpiry">Data de Validade</label>
+                <input type="date" id="itemExpiry">
+            </div>
+            
+            <!-- Seleção de categoria com opções organizadas -->
+            <div class="form-group">
+                <label for="itemCategory">Categoria</label>
+                <select id="itemCategory" required>
+                    <option value="">Selecione uma categoria</option>
+                    
+                    <optgroup label="Alimentos Básicos">
+                        <option value="Grãos">Grãos</option>
+                        <option value="Farinhas">Farinhas</option>
+                        <option value="Massas">Massas</option>
+                        <option value="Açúcares e Adoçantes">Açúcares e Adoçantes</option>
+                        <option value="Óleos e Gorduras">Óleos e Gorduras</option>
+                    </optgroup>
+                    
+                    <optgroup label="Laticínios e Ovos">
+                        <option value="Laticínios">Laticínios</option>
+                        <option value="Queijos">Queijos</option>
+                        <option value="Ovos">Ovos</option>
+                    </optgroup>
+                    
+                    <optgroup label="Carnes e Peixes">
+                        <option value="Carnes">Carnes</option>
+                        <option value="Aves">Aves</option>
+                        <option value="Peixes e Frutos do Mar">Peixes e Frutos do Mar</option>
+                        <option value="Embutidos">Embutidos</option>
+                    </optgroup>
+                    
+                    <optgroup label="Frutas e Vegetais">
+                        <option value="Frutas">Frutas</option>
+                        <option value="Verduras e Legumes">Verduras e Legumes</option>
+                    </optgroup>
+                    
+                    <optgroup label="Produtos Enlatados e Conservas">
+                        <option value="Enlatados">Enlatados</option>
+                        <option value="Conservas">Conservas</option>
+                    </optgroup>
+                    
+                    <optgroup label="Bebidas">
+                        <option value="Bebidas">Bebidas</option>
+                        <option value="Sucos">Sucos</option>
+                        <option value="Refrigerantes">Refrigerantes</option>
+                        <option value="Chás e Cafés">Chás e Cafés</option>
+                    </optgroup>
+                    
+                    <optgroup label="Temperos e Condimentos">
+                        <option value="Temperos">Temperos</option>
+                        <option value="Condimentos">Condimentos</option>
+                        <option value="Molhos">Molhos</option>
+                    </optgroup>
+                    
+                    <optgroup label="Snacks e Doces">
+                        <option value="Salgadinhos">Salgadinhos</option>
+                        <option value="Doces">Doces</option>
+                        <option value="Biscoitos e Bolachas">Biscoitos e Bolachas</option>
+                        <option value="Chocolates">Chocolates</option>
+                    </optgroup>
+                    
+                    <optgroup label="Produtos de Higiene e Limpeza">
+                        <option value="Produtos de Limpeza">Produtos de Limpeza</option>
+                        <option value="Higiene Pessoal">Higiene Pessoal</option>
+                    </optgroup>
+                    
+                    <option value="Outros">Outros</option>
+                </select>
+            </div>
+            
+            <!-- Botão para submeter o formulário -->
+            <button class="btn" onclick="addItem()">Adicionar Item</button>
+        </div>
+    </div>
+    
+    <!-- Modal de Confirmação para Remover Unidade -->
+    <div class="modal" id="confirmRemoveModal">
+        <div class="modal-content glass-card" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3>Confirmar Remoção</h3>
+                <button class="close-modal" onclick="closeConfirmModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="confirm-icon">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <p id="confirmMessage">Deseja remover uma unidade deste item?</p>
+            </div>
+            <div class="modal-footer" style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button class="btn btn-cancel" onclick="closeConfirmModal()">Cancelar</button>
+                <button class="btn btn-confirm" onclick="confirmRemoveUnit()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Rodapé da aplicação - Atualizado com o novo nome -->
+    <footer>
+        <div class="footer-content">
+            <p>Minha Despensa - Sistema de gestão de despensa doméstica</p>
+            <p>Projeto desenvolvido como parte do módulo RESTART da Escola da Nuvem</p>
+            <p>© 2023 - Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <!-- Script JavaScript principal -->
+    <script src="main.js"></script>
+</body>
+</html>
